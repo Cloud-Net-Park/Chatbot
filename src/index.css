@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 15% 4%;
+    --foreground: 40 50% 95%;
+
+    --card: 30 12% 10%;
+    --card-foreground: 40 50% 95%;
+
+    --popover: 30 12% 10%;
+    --popover-foreground: 40 50% 95%;
+
+    --primary: 40 55% 42%;
+    --primary-foreground: 30 15% 4%;
+
+    --secondary: 30 10% 15%;
+    --secondary-foreground: 40 50% 95%;
+
+    --muted: 30 10% 15%;
+    --muted-foreground: 30 15% 55%;
+
+    --accent: 40 55% 42%;
+    --accent-foreground: 30 15% 4%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 50% 95%;
+
+    --border: 30 12% 18%;
+    --input: 30 12% 18%;
+    --ring: 40 55% 42%;
+
+    --radius: 4px;
+
+    --sidebar-background: 30 15% 4%;
+    --sidebar-foreground: 40 50% 95%;
+    --sidebar-primary: 40 55% 42%;
+    --sidebar-primary-foreground: 30 15% 4%;
+    --sidebar-accent: 30 10% 15%;
+    --sidebar-accent-foreground: 40 50% 95%;
+    --sidebar-border: 30 12% 18%;
+    --sidebar-ring: 40 55% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-inter {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(212, 168, 83, 0.4);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(212, 168, 83, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(212, 168, 83, 0);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+.bounce-dot-1 {
+  animation: bounce-dot 1.4s ease-in-out infinite;
+}
+.bounce-dot-2 {
+  animation: bounce-dot 1.4s ease-in-out 0.1s infinite;
+}
+.bounce-dot-3 {
+  animation: bounce-dot 1.4s ease-in-out 0.2s infinite;
+}
